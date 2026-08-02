@@ -10,9 +10,26 @@ from app.core.database import init_db
 
 app = FastAPI(title="AI Financial Document Parser", version="1.0.0")
 
+allowed_origins = settings.cors_origins_list
+if allowed_origins == ["*"]:
+    allowed_origins = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://frontend-nu-plum-85.vercel.app",
+        "https://frontend-h4nh09rrc-rishik-tiwaris-projects.vercel.app",
+    ]
+else:
+    allowed_origins = allowed_origins + [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://frontend-nu-plum-85.vercel.app",
+        "https://frontend-h4nh09rrc-rishik-tiwaris-projects.vercel.app",
+    ]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins_list,
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

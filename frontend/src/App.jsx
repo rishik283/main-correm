@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
 import axios from 'axios';
 
-const API_URL = 'http://localhost:8000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'https://maincorrem-backend.loca.lt/api';
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token') || '');
