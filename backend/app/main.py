@@ -1,0 +1,31 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.api.auth import router as auth_router
+from app.api.documents import router as documents_router
+from app.api.parser import router as parser_router
+from app.api.reports import router as reports_router
+from app.api.dashboard import router as dashboard_router
+from app.core.config import settings
+from app.core.database import init_db
+
+app = FastAPI(title="AI Financial Document Parser", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins_list,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+init_db()
+
+app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
+app.include_router(documents_router, prefix="/api/documents", tags=["documents"])
+app.include_router(parser_router, prefix="/api/parser", tags=["parser"])
+app.include_router(reports_router, prefix="/api/reports", tags=["reports"])
+app.include_router(dashboard_router, prefix="/api/dashboard", tags=["dashboard"])
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
