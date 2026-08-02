@@ -2,6 +2,8 @@
 
 ## Overview
 This project is a full-stack prototype for uploading financial documents, classifying them, extracting structured financial fields, reviewing them, and presenting results through a dashboard.
+Live Demo: https://frontend-nu-plum-85.vercel.app/
+Backend : https://maincorrem-backend.loca.lt/
 
 ## Tech Stack
 - Frontend: React + Vite + React Router
@@ -45,4 +47,4 @@ npm run dev
 - GET /api/dashboard
 
 ## Notes
-This is a production-ready prototype with simplified parsing logic suitable for interviews and demos.
+This is a production-ready prototype with simplified parsing logic.
