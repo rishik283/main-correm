@@ -5,6 +5,7 @@ from app.api.documents import router as documents_router
 from app.api.parser import router as parser_router
 from app.api.reports import router as reports_router
 from app.api.dashboard import router as dashboard_router
+from app.api.logs import router as logs_router
 from app.core.config import settings
 from app.core.database import init_db
 
@@ -42,6 +43,8 @@ app.include_router(documents_router, prefix="/api/documents", tags=["documents"]
 app.include_router(parser_router, prefix="/api/parser", tags=["parser"])
 app.include_router(reports_router, prefix="/api/reports", tags=["reports"])
 app.include_router(dashboard_router, prefix="/api/dashboard", tags=["dashboard"])
+app.include_router(logs_router, prefix="/api/logs", tags=["logs"])
+
 
 @app.get("/health")
 def health_check():

@@ -1,6 +1,10 @@
 from collections import defaultdict
 from pymongo import MongoClient
 from app.core.config import settings
+from sqlalchemy.orm import declarative_base
+
+Base = declarative_base()
+
 
 
 class MemoryStore:
