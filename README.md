@@ -7,7 +7,7 @@ Backend : https://maincorrem-backend.loca.lt/
 
 ## Tech Stack
 - Frontend: React + Vite + React Router
-- Backend: FastAPI + SQLAlchemy + SQLite
+- Backend: FastAPI + MongoDB 
 - Auth: JWT + bcrypt
 - File handling: multipart uploads
 
